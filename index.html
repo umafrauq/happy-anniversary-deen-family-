@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Everlasting Vows | Ethan & Olivia's Journey</title>
+  <!-- Google Fonts: Elegant Serif + Modern Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #fef9f5;
+      color: #2c221b;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, .hero-title, .section-title, .names, .timeline-content h3, .child-card h3, .final-message h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, #b47c5e, #c9a87b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      .section-title { font-size: 2.2rem; margin-bottom: 2rem; }
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .slideshow-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1.5s ease-in-out;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(20, 10, 5, 0.5), rgba(80, 45, 30, 0.7));
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 90%;
+      backdrop-filter: blur(3px);
+      padding: 2rem;
+      border-radius: 40px;
+    }
+    .hero-title {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      letter-spacing: 2px;
+    }
+    .names {
+      font-size: 2rem;
+      font-weight: 500;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 0.5rem;
+    }
+    .anniversary-date {
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+    .typewriter-container {
+      font-size: 1.4rem;
+      margin: 1rem 0;
+      min-height: 80px;
+    }
+    .typed-subtitle {
+      font-weight: 300;
+      font-family: monospace;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      margin-left: 4px;
+      background: #f5c6a0;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%,100%{opacity:1} 50%{opacity:0}
+    }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    .scroll-mouse {
+      width: 26px;
+      height: 42px;
+      border: 2px solid white;
+      border-radius: 20px;
+      margin: 10px auto 0;
+      position: relative;
+    }
+    .scroll-mouse::before {
+      content: '';
+      width: 3px;
+      height: 8px;
+      background: white;
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translateX(-50%);
+      border-radius: 2px;
+      animation: scrollWheel 1.8s infinite;
+    }
+    @keyframes scrollWheel {
+      0% { opacity: 1; transform: translateX(-50%) translateY(0);}
+      100% { opacity: 0; transform: translateX(-50%) translateY(20px);}
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.8rem; }
+      .names { font-size: 1.5rem; }
+      .typewriter-container { font-size: 1rem; }
+    }
+
+    /* Glassmorphism */
+    .glass-card {
+      background: rgba(255, 248, 240, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 215, 175, 0.5);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+    }
+
+    /* TIMELINE */
+    .timeline-section {
+      padding: 80px 0;
+      background: linear-gradient(145deg, #fff4ed, #ffe8dd);
+    }
+    .timeline {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      width: 3px;
+      background: linear-gradient(to bottom, #d9b48b, #b47c5e);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      padding: 20px 40px;
+      position: relative;
+      width: 50%;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .timeline-item.left {
+      left: 0;
+      text-align: right;
+    }
+    .timeline-item.right {
+      left: 50%;
+    }
+    .timeline-item .timeline-content {
+      padding: 1.5rem;
+      border-radius: 24px;
+      transition: 0.3s;
+    }
+    .timeline-img img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 768px) {
+      .timeline::before { left: 20px; }
+      .timeline-item { width: 100%; padding-left: 50px; padding-right: 20px; left: 0 !important; text-align: left; }
+      .timeline-item.right { left: 0; }
+    }
+
+    /* GALLERY */
+    .gallery-section {
+      padding: 80px 0;
+      background: #fffaf7;
+    }
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid #c9a87b;
+      padding: 8px 22px;
+      margin: 0 8px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #5e3a2b;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #c9a87b;
+      color: white;
+      border-color: #b47c5e;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-item:hover {
+      box-shadow: 0 20px 30px rgba(180, 124, 94, 0.3);
+      transform: translateY(-8px);
+    }
+    .overlay-glow {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      color: gold;
+      padding: 20px;
+    }
+
+    /* LIGHTBOX */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 16px;
+      box-shadow: 0 0 35px rgba(255,215,0,0.3);
+    }
+    .close-lightbox {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 3rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* AUDIO SECTION */
+    .audio-section {
+      padding: 80px 0;
+      background: linear-gradient(120deg, #f7ede8, #fbe9df);
+    }
+    .audio-container {
+      text-align: center;
+      padding: 2.5rem;
+    }
+    .custom-audio-player {
+      max-width: 550px;
+      margin: 20px auto;
+    }
+    .waveform-equalizer {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      height: 50px;
+      align-items: center;
+    }
+    .waveform-equalizer .bar {
+      width: 6px;
+      height: 10px;
+      background: #b47c5e;
+      border-radius: 10px;
+      transition: height 0.2s ease;
+    }
+    .waveform-equalizer.playing .bar {
+      animation: bounce 0.6s infinite alternate;
+    }
+    .waveform-equalizer.playing .bar:nth-child(1) { animation-delay: 0s; height: 25px; }
+    .waveform-equalizer.playing .bar:nth-child(2) { animation-delay: 0.1s; height: 40px; }
+    .waveform-equalizer.playing .bar:nth-child(3) { animation-delay: 0.2s; height: 30px; }
+    .waveform-equalizer.playing .bar:nth-child(4) { animation-delay: 0.3s; height: 45px; }
+    .waveform-equalizer.playing .bar:nth-child(5) { animation-delay: 0.4s; height: 20px; }
+    @keyframes bounce {
+      0% { transform: scaleY(0.5); }
+      100% { transform: scaleY(1); }
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .play-pause {
+      background: #b47c5e;
+      border: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 60px;
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .progress-wrapper {
+      flex: 1;
+      min-width: 200px;
+    }
+    .progress-slider {
+      width: 100%;
+      cursor: pointer;
+      background: #e2c7b0;
+      height: 4px;
+      border-radius: 5px;
+    }
+    .time-info {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      color: #5e3a2b;
+    }
+
+    /* MEMORY SLIDESHOW */
+    .slideshow-memory {
+      padding: 80px 0;
+      background: #fef4ec;
+    }
+    .memory-slideshow {
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+    }
+    .slideshow-container {
+      position: relative;
+      height: 480px;
+      background: #2c221b;
+    }
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .slide.active {
+      opacity: 1;
+    }
+    .slideshow-prev, .slideshow-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,240,0.7);
+      border: none;
+      font-size: 2rem;
+      padding: 0 20px;
+      cursor: pointer;
+      border-radius: 40px;
+      color: #b47c5e;
+    }
+    .slideshow-prev { left: 20px; }
+    .slideshow-next { right: 20px; }
+
+    /* CHILDREN SECTION */
+    .children-section {
+      padding: 80px 0;
+      background: #fff3ea;
+    }
+    .children-cards {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .child-card {
+      width: 300px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.4s;
+    }
+    .child-card:hover {
+      transform: scale(1.02) translateY(-12px);
+      box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+    }
+    .child-img img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #e9c9aa;
+    }
+
+    /* QUOTES ROTATOR */
+    .quotes-section {
+      padding: 80px 0;
+      background: #ffefe3;
+      text-align: center;
+    }
+    .quote-rotator {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: rgba(255,245,235,0.8);
+      border-radius: 48px;
+      transition: opacity 0.6s;
+    }
+    .quote-text {
+      font-size: 1.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: #5a3e2e;
+    }
+    .quote-author {
+      margin-top: 1rem;
+      font-weight: 300;
+    }
+
+    /* FINAL SECTION + FLOATING HEARTS */
+    .final-section {
+      position: relative;
+      padding: 100px 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, #fae3cf, #f5d5bc);
+      overflow: hidden;
+    }
+    .final-message {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem;
+      background: rgba(255, 248, 240, 0.85);
+      backdrop-filter: blur(14px);
+      border-radius: 60px;
+      position: relative;
+      z-index: 2;
+    }
+    .final-message h2 {
+      font-size: 3.5rem;
+      color: #a7603a;
+    }
+    .floating-hearts-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.7;
+      animation: floatHeart 8s linear forwards;
+      color: #e6a57e;
+    }
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0.8; }
+      100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    }
+    .footer {
+      background: #2f221b;
+      color: #f2d9c5;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION with dynamic slideshow -->
+  <section id="hero" class="hero">
+    <div class="slideshow-bg" id="slideshowBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-inner">
+        <span class="anniversary-badge">7th Anniversary</span>
+        <h1 class="hero-title">A Journey Written in Love</h1>
+        <div class="names">NURUDEEN & BALKISU</div>
+        <div class="anniversary-date">March 29, 2019</div>
+        <div class="typewriter-container">
+          <span id="typedSubtitle" class="typed-subtitle"></span><span class="cursor">|</span>
+        </div>
+        <div class="scroll-indicator">
+          <span>Scroll to explore</span>
+          <div class="scroll-mouse"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOVE STORY TIMELINE -->
+  <section class="timeline-section">
+    <div class="container">
+      <h2 class="section-title">Our Eternal Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content glass-card">
+            <div class="timeline-img"><img src="bgg.jpeg" alt="First meeting"></div>
+            <h3>The Beginning</h3>
+            <p>Two hearts, one destiny — a chance encounter under the city lights that changed everything.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content glass-card">
+            <div class="timeline-img"><img src="engagement.jpeg" alt="Proposal"></div>
+            <h3>The Proposal</h3>
+            <p>With trembling hands and a ring that held all promises, a new chapter was written.</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content glass-card">
+            <div class="timeline-img"><img src="anty wedding.jpeg" alt="Wedding"></div>
+            <h3>The Wedding Day</h3>
+            <p>Surrounded by love, we became one — a symphony of laughter, tears, and forever vows.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content glass-card">
+            <div class="timeline-img"><img src="dad and children.jpeg" alt="Family"></div>
+            <h3>Becoming Parents</h3>
+            <p>Three angels, Umaimah, hibbatullah and Muhibullah, turned our world into a masterpiece of joy.</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content glass-card">
+            <div class="timeline-img"><img src="born.jpeg" alt="Growing together"></div>
+            <h3>Growing Together</h3>
+            <p>Through adventures, dreams, and quiet mornings — love only deepened.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY with filters & lightbox -->
+  <section class="gallery-section">
+    <div class="container">
+      <h2 class="section-title">Moments Captured</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="wedding">Wedding</button>
+        <button class="filter-btn" data-filter="memories">Memories</button>
+        <button class="filter-btn" data-filter="family">Family</button>
+        <button class="filter-btn" data-filter="children">Children</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-category="wedding"><img src="anty wedding.jpeg" alt="Wedding 1"><div class="overlay-glow">❤️</div></div>
+        <div class="gallery-item" data-category="wedding"><img src="marriage.jpeg" alt="Wedding 2"></div>
+        <div class="gallery-item" data-category="memories"><img src="engagement.jpeg" alt="Travel memory"></div>
+        <div class="gallery-item" data-category="family"><img src="mum and muhib.jpeg" alt="Family portrait"></div>
+        <div class="gallery-item" data-category="children"><img src="umaima muhib.jpeg" alt="Children 1"></div>
+        <div class="gallery-item" data-category="memories"><img src="old pic.jpeg" alt="Candid moment"></div>
+        <div class="gallery-item" data-category="family"><img src="dad and children.jpeg" alt="Family dinner"></div>
+        <div class="gallery-item" data-category="children"><img src="muhibb 2.jpeg" alt="Children 2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE NOTE / AUDIO MESSAGE SECTION -->
+  <section class="audio-section">
+    <div class="container glass-card audio-container">
+      <h2 class="section-title">💌 A Special Message From My Heart</h2>
+      <div class="custom-audio-player">
+        <div class="waveform-equalizer" id="equalizerBars">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="audio-controls">
+          <button id="playPauseBtn" class="play-pause">▶</button>
+          <div class="progress-wrapper">
+            <input type="range" id="progressSlider" class="progress-slider" value="0" step="0.01">
+            <div class="time-info">
+              <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="audio-note">🎙️ "A whispered promise, a voice that holds a decade of love"</p>
+      <audio id="voiceNoteAudio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <!-- VIDEO / MEMORY SLIDESHOW -->
+  <section class="slideshow-memory">
+    <div class="container">
+      <h2 class="section-title">Cinematic Memories</h2>
+      <div class="memory-slideshow">
+        <div class="slideshow-container" id="memorySlideshow">
+          <div class="slide active" style="background-image: url('mummy\ black.jpeg')"></div>
+          <div class="slide" style="background-image: url('daddy\ black.jpeg')"></div>
+          <div class="slide" style="background-image: url('two\ of\ them.jpeg')"></div>
+          <button class="slideshow-prev" id="prevSlide">‹</button>
+          <button class="slideshow-next" id="nextSlide">›</button>
+        </div>
+        <div class="slideshow-caption">Moments like poetry — timeless and pure.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHILDREN SECTION -->
+  <section class="children-section">
+    <div class="container">
+      <h2 class="section-title">Our Little Stars</h2>
+      <div class="children-cards">
+        <div class="child-card glass-card">
+          <div class="child-img"><img src="ummi.jpeg" alt="Noah"></div>
+          <h3>AISHA, Umaima</h3>
+          <p>First born,Our adventurer, with laughter that fills every room.</p>
+        </div>
+        <div class="child-card glass-card">
+          <div class="child-img"><img src="hibbatullah.jpeg" alt="Isabella"></div>
+          <h3>ZAINAB, Hibbatullah  (mummy)</h3>
+          <p>Second born,Dancing through life, a heart of pure gold.</p>
+        </div>
+        <div class="child-card glass-card">
+          <div class="child-img"><img src="muhibb.jpeg" alt="Isabella"></div>
+          <h3>NURUDEEN, Muhibbullah</h3>
+          <p>Baby of the house, Man of the house, the smiley face.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOVE NOTES / QUOTES ROTATING -->
+  <section class="quotes-section">
+    <div class="container">
+      <h2 class="section-title">Whispers of the Heart</h2>
+      <div class="quote-rotator" id="quoteRotator">
+        <div class="quote-text">“In all the world, there is no heart for me like yours.”</div>
+        <div class="quote-author">— from Anty mummy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL EMOTIONAL SECTION + FLOATING HEARTS -->
+  <section class="final-section">
+    <div class="floating-hearts-container" id="heartsContainer"></div>
+    <div class="final-message glass-card">
+      <h2>Forever isn’t enough…</h2>
+      <p>to hold all the love we've built, the dreams we've shared, and the beautiful chaos of our family. Here’s to infinity and one more day.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Made with love by <strong>Omair Faruq...</strong></p>
+    <div class="footer-decoration">✨</div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="lightbox-modal">
+    <span class="close-lightbox">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged">
+  </div>
+
+  <script>
+    (function() {
+      // -------- HERO BACKGROUND SLIDESHOW --------
+      const bgImages = [
+        'https://picsum.photos/id/103/1600/900',
+        'https://picsum.photos/id/104/1600/900',
+        'https://picsum.photos/id/106/1600/900',
+        'https://picsum.photos/id/30/1600/900'
+      ];
+      let bgIndex = 0;
+      const slideshowDiv = document.getElementById('slideshowBg');
+      function changeBackground() {
+        slideshowDiv.style.opacity = '0';
+        setTimeout(() => {
+          slideshowDiv.style.backgroundImage = `url(${bgImages[bgIndex]})`;
+          slideshowDiv.style.transition = 'opacity 1.2s';
+          slideshowDiv.style.opacity = '1';
+          bgIndex = (bgIndex + 1) % bgImages.length;
+        }, 200);
+      }
+      slideshowDiv.style.backgroundImage = `url(${bgImages[0]})`;
+      setInterval(changeBackground, 5000);
+
+      // -------- TYPING ANIMATION --------
+      const subtitles = ["A Decade of Devotion", "Forever Starts Today", "Love, Laughter & Family"];
+      let subIdx = 0, charIdx = 0;
+      const typedEl = document.getElementById('typedSubtitle');
+      function typeNext() {
+        if (!typedEl) return;
+        const full = subtitles[subIdx];
+        if (charIdx < full.length) {
+          typedEl.textContent += full.charAt(charIdx);
+          charIdx++;
+          setTimeout(typeNext, 100);
+        } else {
+          setTimeout(() => {
+            typedEl.textContent = '';
+            charIdx = 0;
+            subIdx = (subIdx + 1) % subtitles.length;
+            typeNext();
+          }, 2500);
+        }
+      }
+      typeNext();
+
+      // -------- SCROLL REVEAL (Intersection Observer) --------
+      const revealElements = document.querySelectorAll('.timeline-item, .gallery-item, .child-card, .audio-container, .quote-rotator, .final-message');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      revealElements.forEach(el => {
+        el.classList.add('reveal');
+        observer.observe(el);
+      });
+      const timelineItems = document.querySelectorAll('.timeline-item');
+      const timelineObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.3 });
+      timelineItems.forEach(item => timelineObserver.observe(item));
+
+      // -------- GALLERY FILTER & LIGHTBOX --------
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          galleryItems.forEach(item => {
+            if (filter === 'all' || item.dataset.category === filter) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+      const lightbox = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const closeLightbox = document.querySelector('.close-lightbox');
+      document.querySelectorAll('.gallery-item img').forEach(img => {
+        img.addEventListener('click', (e) => {
+          e.stopPropagation();
+          lightbox.style.display = 'flex';
+          lightboxImg.src = img.src;
+        });
+      });
+      closeLightbox.addEventListener('click', () => lightbox.style.display = 'none');
+      lightbox.addEventListener('click', (e) => { if(e.target === lightbox) lightbox.style.display = 'none'; });
+
+      // -------- CUSTOM AUDIO PLAYER + WAVEFORM ANIMATION --------
+      const audio = document.getElementById('voiceNoteAudio');
+      const playBtn = document.getElementById('playPauseBtn');
+      const progressSlider = document.getElementById('progressSlider');
+      const currentTimeSpan = document.getElementById('currentTime');
+      const durationSpan = document.getElementById('duration');
+      const equalizer = document.getElementById('equalizerBars');
+      function formatTime(secs) {
+        if (isNaN(secs)) return "0:00";
+        const minutes = Math.floor(secs / 60);
+        const seconds = Math.floor(secs % 60);
+        return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      }
+      audio.addEventListener('loadedmetadata', () => {
+        durationSpan.textContent = formatTime(audio.duration);
+        progressSlider.max = audio.duration;
+      });
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play();
+          playBtn.textContent = '⏸';
+          equalizer.classList.add('playing');
+        } else {
+          audio.pause();
+          playBtn.textContent = '▶';
+          equalizer.classList.remove('playing');
+        }
+      });
+      audio.addEventListener('timeupdate', () => {
+        progressSlider.value = audio.currentTime;
+        currentTimeSpan.textContent = formatTime(audio.currentTime);
+      });
+      progressSlider.addEventListener('input', () => {
+        audio.currentTime = progressSlider.value;
+      });
+      audio.addEventListener('ended', () => {
+        playBtn.textContent = '▶';
+        equalizer.classList.remove('playing');
+        progressSlider.value = 0;
+        currentTimeSpan.textContent = '0:00';
+      });
+
+      // -------- MEMORY SLIDESHOW (VIDEO/IMAGE SLIDES) --------
+      let slides = document.querySelectorAll('.slide');
+      let currentSlide = 0;
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+      }
+      function nextSlideFn() { currentSlide = (currentSlide + 1) % slides.length; showSlide(currentSlide); }
+      function prevSlideFn() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; showSlide(currentSlide); }
+      if (prevBtn && nextBtn) {
+        nextBtn.addEventListener('click', nextSlideFn);
+        prevBtn.addEventListener('click', prevSlideFn);
+        setInterval(nextSlideFn, 5000);
+      }
+
+      // -------- LOVE NOTES ROTATING (QUOTES) --------
+      const quotes = [
+        { text: "You are my greatest adventure and safest home.", author: "— Ethan & Olivia" },
+        { text: "Love recognizes no barriers. It jumps hurdles, leaps fences, penetrates walls.", author: "— Maya Angelou" },
+        { text: "In you, I've found the love of my life and my closest friend.", author: "— Unknown" },
+        { text: "A successful marriage requires falling in love many times, always with the same person.", author: "— Mignon McLaughlin" },
+        { text: "Our family: a circle of strength, founded on love.", author: "— Together" }
+      ];
+      let quoteIdx = 0;
+      const quoteTextEl = document.querySelector('.quote-text');
+      const quoteAuthorEl = document.querySelector('.quote-author');
+      function rotateQuote() {
+        if (!quoteTextEl) return;
+        quoteTextEl.style.opacity = '0';
+        setTimeout(() => {
+          quoteIdx = (quoteIdx + 1) % quotes.length;
+          quoteTextEl.textContent = quotes[quoteIdx].text;
+          quoteAuthorEl.textContent = quotes[quoteIdx].author;
+          quoteTextEl.style.opacity = '1';
+        }, 500);
+      }
+      setInterval(rotateQuote, 5000);
+
+      // -------- FLOATING HEARTS (Final Section) --------
+      const heartsContainer = document.getElementById('heartsContainer');
+      function createHeart() {
+        if (!heartsContainer) return;
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['❤️', '💖', '💗', '💕', '💞'][Math.floor(Math.random() * 5)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = 6 + Math.random() * 6 + 's';
+        heart.style.fontSize = 1.2 + Math.random() * 1.8 + 'rem';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 8000);
+      }
+      setInterval(createHeart, 500);
+      
+      // Smooth scrolling for scroll indicator
+      const scrollIndicator = document.querySelector('.scroll-indicator');
+      if(scrollIndicator) {
+        scrollIndicator.addEventListener('click', () => {
+          window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
